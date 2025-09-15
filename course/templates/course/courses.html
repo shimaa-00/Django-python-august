@@ -1,0 +1,17 @@
+{% extends 'student/base.html'%}
+{% load static %}
+{% block title %}
+    <title>Course index Page</title>
+    {% endblock %}
+  {% block css %}  
+    <link rel = "stylesheet" href = " {% static 'course/css/style.css' %}"/>
+    {% endblock %}
+{% block content %}
+{%  for course in courses %}
+<h1><a href = "{%url 'course_details' course.code %}"> {{course.name}} </a>
+     <a href="{%url 'course_details' course.code %}">Show</a>
+     <a href="{%url 'course_update' course.code %}">Edit</a>
+     <a href="{%url 'course_delete' course.code %}">Delete</a> </h1>
+
+{% endfor %}
+    {% endblock %}

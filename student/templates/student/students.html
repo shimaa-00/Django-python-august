@@ -1,0 +1,32 @@
+
+{% extends "student/base.html" %}
+{% load static %}
+{% block css %}
+<link rel = "stylesheet" href = "{%  static 'student/css/style.css' %}"/>
+{% endblock %}
+{% block content %}
+<table border  = "1px"> 
+  <tr> 
+    <th>name</th>
+    <th>data of birth </th>
+    <th>gender</th>
+
+  </tr>
+        {% for student in students %}
+
+        <tr>
+          <td>{{student.name}}</td>
+          <td>{{student.date_of_birth}}</td>
+          {% if student.gender == "m" %}
+          <td>Male</td>
+          {% else %}
+          <td>Female</td>
+          {% endif %}
+
+        </tr>
+          
+        {% endfor %}
+</table>
+    <img  src = "{% static 'student/images/img.jpg'%}"/>
+
+{% endblock%}

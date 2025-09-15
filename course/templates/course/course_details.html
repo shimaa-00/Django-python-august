@@ -1,0 +1,19 @@
+{% extends 'student/base.html'%}
+{% load static %}
+{% block title %}
+    <title>Course index Page</title>
+    {% endblock %}
+  {% block css %}  
+    <link rel = "stylesheet" href = " {% static 'course/css/style.css' %}"/>
+    {% endblock %}
+{% block content %}
+    <h1>Course Details </h1>
+    <h1>course code: {{course.code}}</h1>
+    <h1>course name: {{course.name}}</h1>
+    {% if course.has_certificate %}
+    <h1>course has certificate  </h1>
+    {% else %}
+    <h1>course doesn't have certificate  </h1>
+    {%endif%}
+    <img src="" alt="">
+    {% endblock %}

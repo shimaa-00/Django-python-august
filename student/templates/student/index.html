@@ -1,0 +1,30 @@
+{% extends "student/base.html" %}
+{% load static %}
+{% comment %} {% block sidebar %}
+<div> SIDEBAR </div>
+{% endblock %} {% endcomment %}
+{% block content %}
+    <h1>Student Name HTML</h1>
+    {%if name   %}
+    <h1 style ="color: red" >Student name is {{name|capfirst|slice:2}} </h1>
+    {% endif %}
+    {% if age  %}
+        {% if age < 18 %}
+        <h1 style ="color: yellow">Student age is {{age}} </h1>
+        {% else %}
+        <h1 style ="color: green">Student age is {{age}} </h1>
+        {% endif %}
+    {% endif %}
+    {% if not_defined_key %}
+    <h1 style ="color: blue">not defined value  {{not_defined_key}} </h1>
+    {% endif %}
+    <p> {{not_defined_key|default:"not defined variable"}} </p>
+{% endblock %}
+
+{% block title %}
+<title> STUDENT / NAME / AGE </title>
+{% endblock %}
+
+{% block css %}
+<link rel = 'stylesheet' href = "{% static 'student/css/style.css' %}"  /> 
+{% endblock %}
